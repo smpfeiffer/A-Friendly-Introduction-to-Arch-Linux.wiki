@@ -1,6 +1,6 @@
 ## __Welcome!__
 
-In this Wiki, I will compile useful information about Linux and its supporting software. As an individual who has recently switched to using Arch Linux (a popular Linux distribution) daily, I am aware of the common difficulties that many users will face when first learning about Linux.
+This wiki contains a compilation of information for people who are interested in Linux but have limited experience. Since I recently began using the Arch Linux distribution as my main operating system, I am aware of the problems new users face and believe a written guide will be helpful in avoiding common pitfalls.
 ___
 
 ## __Project Background:__
