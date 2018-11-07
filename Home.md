@@ -12,7 +12,7 @@ Despite its advantages, very few people use Linux. In fact, only around two perc
 While many guides for using Linux already exist, I believe that tend to be overwhelming for users who lack a background in computer science. For example, such documents often refer to software such as package managers and repositories without discussing what they do or how they can be useful. While it is definitely possible to learn about Linux by searching the internet, the added difficulty and time commitment involved with doing so will likely prevent many people from attempting a Linux installation.
 ___
 
-### __References:__
+References:
 
 Dougherty, William C., and Audrey Schadt. “Linux Is for Everyone; Librarians Included!” The 
 Journal of Academic Librarianship, JAI, 25 Jan. 2010. 
