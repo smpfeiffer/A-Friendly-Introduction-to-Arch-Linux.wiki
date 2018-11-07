@@ -1,9 +1,9 @@
-__Mission:__
+#__Welcome!__
 
 In this Wiki, I will compile useful information about Linux and its supporting software. As an individual who has recently switched to using Arch Linux (a popular Linux distribution) daily, I am aware of the common difficulties that many users will face when first learning about Linux.
 ___
 
-__Project Background:__
+#__Project Background:__
 
 In 1991, Linus Torvalds released the Linux kernel, an operating system kernel which is the backbone of the family of free operating systems known as Linux. The Linux kernel and its supporting software reflect a minimalist, modular approach to software development known as the Unix philosophy. As noted in The Journal for Academic Librarianship, “Linux's reduced requirements not only allows for less expensive hardware to be purchased for initial usage, but it can also provide a working operating system on older, less resource rich equipment expanding its lifespan.” (Dougherty, William C., and Audrey Schadt). As a result, distributions of the Linux operating system are typically resource-effective, fast, and customizable.
 
@@ -12,7 +12,7 @@ Despite its advantages, very few people use Linux. In fact, only around two perc
 While many guides for using Linux already exist, I believe that tend to be overwhelming for users who lack a background in computer science. For example, such documents often refer to software such as package managers and repositories without discussing what they do or how they can be useful. While it is definitely possible to learn about Linux by searching the internet, the added difficulty and time commitment involved with doing so will likely prevent many people from attempting a Linux installation.
 ___
 
-__References:__
+#__References:__
 
 Dougherty, William C., and Audrey Schadt. “Linux Is for Everyone; Librarians Included!” The 
 Journal of Academic Librarianship, JAI, 25 Jan. 2010. 
