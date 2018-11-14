@@ -1,6 +1,6 @@
 ## __Welcome!__
 
-This wiki contains a compilation of information for people who are interested in Linux but have limited experience. Since I recently began using the Arch Linux distribution as my main operating system, I am aware of the problems new users face and believe a written guide will be helpful in avoiding common pitfalls.
+This wiki contains a compilation of information for people who are interested in Linux but have limited experience. Since I recently began using the Arch Linux distribution as my main operating system, I am aware of many problems and questions new users may have. I believe that a written guide will be helpful in avoiding common pitfalls.
 ___
 
 ## __Project Background:__
