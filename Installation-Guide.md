@@ -1,0 +1,7 @@
+## __Pre-Installation__
+### __System Requirements__
+As discussed in the [introduction](https://github.com/smpfeiffer/A-Friendly-Introduction-to-Arch-Linux/wiki), Arch Linux can run on low-power computers. A basic installation of Arch Linux will run on most computers made after 2006, provided that they have at least 512MB of RAM.
+### __Creating Boot Media__
+Before beginning the installation process, you will need to create boot-media for the operating system. Start by downloading the Arch Linux ISO from [here](https://www.archlinux.org/download/). The ISO image contains the data that will eventually be written to your computers hard drive when you start the installation. The ISO image cannot simply by copied to a USB drive; it must be _burned_ onto the drive. There are several ways to burn the ISO, but perhaps the easiest way is to use a tool such as [Rufus](https://rufus.ie/en_IE.html). Simply download the tool, select the device and the boot selection you wish to use, then click 'Start'. 
+## __Installation__
+When the boot-media has been successfully created, power down the computer you wish to install Arch Linux on. When you turn the computer back on, you will need to access its Basic Input/Output System (BIOS). To access the BIOS, you will need to press a certain key _before the computer boots into its current operating system_. The key you will need to press varies between different computers, but it is typically either `DEL` or `F2`. When inside the BIOS, you will want select the USB drive containing the ISO image as your boot option.
