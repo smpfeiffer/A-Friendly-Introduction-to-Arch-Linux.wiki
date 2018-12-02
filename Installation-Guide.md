@@ -48,9 +48,11 @@ $ ping 8.8.8.8
 
 If you attempt to ping an actual website such as _www.google.com_, you will get an error regarding hostnames. This error occurs because the program responsible for translating website names into IP addresses (dynamic host configuration protocol: DHCP) is not set up. To start the DHCP service, you will need to enable the standard system daemon DHCP.
 
+
 > __Aside:__ A daemon is a program that is meant to run all the time. Linux comes with a program called systemd (the d for daemon). Systemd is responsible for starting, stopping, and restarting daemons. Some example of system daemons are: IP address managers, email clients, sound managers, etc...
 
-The DHCP daemon is called `systemd-networkd`. To enable networkd, you will need to edit its configuration file and start it. Use a text editor such as nano to create/edit the file `/etc/systemd/network/20-wired.network`. Then, use systemd to enable and start the daemon.
+
+The DHCP daemon is called `systemd-networkd`. To enable networkd, you will need to edit its configuration file and start it. Use a text editor such as _nano_ to create the file `/etc/systemd/network/20-wired.network`. Then, use systemd to enable and start the daemon.
 
 
 __Example:__
@@ -63,7 +65,7 @@ Name=<ethernet-adapter>
 [Network]
 DHCP=ipv4
 ```
-> __Note:__ Replace <ethernet-adapter> with the name of the ethernet port that was printed from the `ip address show` command. From the previous example, it would be `enp1s0`.
+> __Note:__ Replace <ethernet-adapter> with the name of the ethernet port that was printed from the `ip address show` command. From the previous example, it would be _enp1s0_.
 ```
 $ systemctl enable systemd-networkd
 $ systemctl restart systemd-networkd
@@ -71,4 +73,4 @@ $ ip link set <ethernet-adapter> down
 $ ip link set <ethernet-adapter> up
 $ ping www.google.com
 ```
-If everything worked correctly, you will see packets being sent out.
+If the steps above worked, you will see packets being sent out over the network.
