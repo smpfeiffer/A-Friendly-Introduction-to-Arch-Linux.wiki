@@ -2,8 +2,9 @@
 ### __System Requirements__
 As discussed in the [introduction](https://github.com/smpfeiffer/A-Friendly-Introduction-to-Arch-Linux/wiki), Arch Linux can run on low-power computers. A basic installation of Arch Linux will run on most computers made after 2006, provided that they have at least 512MB of RAM.
 ### __Create Installation Media__
-Installation media contains everything necessary for the installation and initial configuration of Arch Linux. Start by downloading the Arch Linux ISO from [this webpage](https://www.archlinux.org/download/). This image can be stored on either USB drive, an optical disk, or even configured to run over a network; however, the simplest way forward is to use it to create a bootable USB flashdrive. There are several ways to create a bootable flashdrive from an ISO image. Perhaps the fastest and easiest way is to use a tool such as [Rufus](https://rufus.ie/en_IE.html). 
-Download and launch Rufus, then select the USB drive from the dropdown menu. Under "Boot Option," select the ISO image from the file explorer (it will likely be in the Downloads folder).
+Installation media contains everything necessary for the installation and initial configuration of Arch Linux. Start by downloading the Arch Linux ISO from [this webpage](https://www.archlinux.org/download/). This image can be stored on either USB drive, an optical disk, or even configured to run over a network. The simplest way forward is to use the ISO image to create a bootable USB flashdrive. The quickest way to create a bootable flashdrive is to use a software tool such as [Rufus](https://rufus.ie/en_IE.html).
+
+Download and launch the tool, then select the flashdrive from the dropdown menu. Under "Boot Option," select the ISO image from the file explorer (it will likely be in the Downloads folder).
 
 ![](https://github.com/smpfeiffer/A-Friendly-Introduction-to-Arch-Linux/blob/master/Rufus_Example.PNG "Rufus Example")
 
@@ -24,17 +25,17 @@ If the above steps were successful, you should be presented with the following m
 
 ![](https://github.com/smpfeiffer/A-Friendly-Introduction-to-Arch-Linux/blob/master/Arch_Menu.JPG "Arch Menu")
 
-Select _Boot Arch Linux (x86_64)_ to install the basic Arch Linux packages listed [here](https://git.archlinux.org/archiso.git/tree/configs/releng/packages.x86_64) and enter the live environment.
+Select _Boot Arch Linux (x86_64)_ to install the basic Arch Linux packages listed [here](https://git.archlinux.org/archiso.git/tree/configs/releng/packages.x86_64) and enter the live environment. When you are in the live environment, you will be logged into a terminal. This terminal enables the user to specify how the operating system will be installed.
 
 ### __Network Configuration__
 
-After booting, you will be logged into the terminal. The first thing to set up is the network connection, so programs can be updated and time synchronized.
+Begin by setting up a network connection, so that the system clock can be set. This step will allow programs to be updated and their times synchronized.
 
->__Note:__ At this stage, connecting to a wireless network can be difficult. Instead, I recommend using a wired connection.
+>__Note:__ At this stage, connecting to a wireless network can be difficult. Instead, I recommend using a wired (ethernet) connection.
 
-When you have connected an ethernet cable, run the `ip address show`. The item in the list which has the prefix `en` is the ethernet port. Next, use the `ip link` to connect to the network. Finally, test the connection by _pinging_ a server such as 8.8.8.8.
+Once you have attached an ethernet cable, run the `ip address show` command (shown below). One of the items in the list will have the prefix _en_, indicating that it is an ethernet port. Use `ip link` to enable this port, then test your connection by _pinging_ a server such as 8.8.8.8.
 
-Example:
+__Example:__
 ```
 $ ip address show
 
@@ -45,14 +46,16 @@ $ ip link set enp1s0 up
 $ ping 8.8.8.8
 ```
 
-When pinging an actual website such as `google.com`, you will get an error about hostnames. This is because the program that translates website names into IP addresses (dynamic host configuration protocol: DHCP), is not set up. To start the DHCP service simply enable the standard system daemon DHCP.
+If you attempt to ping an actual website such as _www.google.com_, you will get an error regarding hostnames. This error occurs because the program responsible for translating website names into IP addresses (dynamic host configuration protocol: DHCP) is not set up. To start the DHCP service, you will need to enable the standard system daemon DHCP.
 
-> __Note:__ A daemon is just a program that is supposed to run forever. Linux comes with a program called systemd (d for daemon) that manages starting/stop/restarting the daemons on a system. Example of system daemons are: IP address managers, email clients, sound managers, minecraft servers, etc.
+> __Aside:__ A daemon is a program that is meant to run all the time. Linux comes with a program called systemd (the d for daemon). Systemd is responsible for starting, stopping, and restarting daemons. Some example of system daemons are: IP address managers, email clients, sound managers, etc...
 
-Systemd's DHCP daemon is called `systemd-networkd`, to enable it. Simply edit it's configuration file and start it:
+The DHCP daemon is called `systemd-networkd`. To enable networkd, you will need to edit its configuration file and start it. Use a text editor such as nano to create/edit the file `/etc/systemd/network/20-wired.network`. Then, use systemd to enable and start the daemon.
 
-Edit `/etc/systemd/network/20-wired.network` with:
 
+__Example:__
+
+`$ nano /etc/systemd/network/20-wired.network`
 ```
 [Match]
 Name=<ethernet-adapter>
@@ -60,21 +63,12 @@ Name=<ethernet-adapter>
 [Network]
 DHCP=ipv4
 ```
-
-> __note:__ <ethernet-adapter> is the shorthand that was printed in the `ip address show` command. For example: `enp1s0`
-
-The command `nano /etc/systemd/network/20-wired.network` will open a basic text editor that will allow you to make the edits.
-
-Then use systemd to enable and start the daemon with the following commands:
-
-`systemctl enable systemd-networkd`
-
-`systemctl restart systemd-networkd`
-
-To test, restart the ethernet adapter and ping google with:
-
-`ip link set <ethernet-adapter> down; ip link set <ethernet-adapter> up`
-
-`ping google.com`
-
-If everything worked correctly, you will see packets being sent.
+> __Note:__ Replace <ethernet-adapter> with the name of the ethernet port that was printed from the `ip address show` command. From the previous example, it would be `enp1s0`.
+```
+$ systemctl enable systemd-networkd
+$ systemctl restart systemd-networkd
+$ ip link set <ethernet-adapter> down
+$ ip link set <ethernet-adapter> up
+$ ping www.google.com
+```
+If everything worked correctly, you will see packets being sent out.
