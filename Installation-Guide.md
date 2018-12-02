@@ -1,9 +1,44 @@
-## __Pre-Installation__
+# __Pre-Installation__
 ### __System Requirements__
 As discussed in the [introduction](https://github.com/smpfeiffer/A-Friendly-Introduction-to-Arch-Linux/wiki), Arch Linux can run on low-power computers. A basic installation of Arch Linux will run on most computers made after 2006, provided that they have at least 512MB of RAM.
-### __Creating Installation Media__
-Installation media contains everything necessary for the installation and initial configuration of Arch Linux. Start by downloading the Arch Linux ISO from [this webpage](https://www.archlinux.org/download/). This image can be stored on either USB drive, an optical disk, or even configured to run over a network; however, the simplest way forward is to use it to create a bootable USB flashdrive. There are several ways to create a bootable flashdrive from an ISO image. Perhaps the fastest and easiest way is to use a tool such as [Rufus](https://rufus.ie/en_IE.html). Begin by downloading the tool, then select the USB drive from the dropdown menu. Under "Boot Option," select the ISO image from the file explorer (it will likely be in the Downloads folder). To verify that the ISO image has not been corrupted or tampered with, its checksums can be computed. Rufus has a built-in tool for computing MD5, SHA1, and SHA256 checksums; just click "compute checksums," then compare the results with the sums listed on [ArchLinux.org](https://www.archlinux.org/download/). When the above options have been selected, proceed by pressing "Start." You may receive a warning that your SysLinux files are not up to date. Rufus will handle this issue automatically; just click "Yes."
+### __Create Installation Media__
+Installation media contains everything necessary for the installation and initial configuration of Arch Linux. Start by downloading the Arch Linux ISO from [this webpage](https://www.archlinux.org/download/). This image can be stored on either USB drive, an optical disk, or even configured to run over a network; however, the simplest way forward is to use it to create a bootable USB flashdrive. There are several ways to create a bootable flashdrive from an ISO image. Perhaps the fastest and easiest way is to use a tool such as [Rufus](https://rufus.ie/en_IE.html). 
+Download and launch Rufus, then select the USB drive from the dropdown menu. Under "Boot Option," select the ISO image from the file explorer (it will likely be in the Downloads folder).
+
+![](https://github.com/smpfeiffer/A-Friendly-Introduction-to-Arch-Linux/blob/master/Rufus_Example.PNG "Rufus Example")
+
+To verify that the ISO image has not been corrupted or tampered with, its checksums can be computed. Rufus has a built-in tool for calculating MD5, SHA1, and SHA256 checksums; click the check mark next to the "Select" button, then compare the results with the sums listed on [ArchLinux.org](https://www.archlinux.org/download/). 
+
+![](https://github.com/smpfeiffer/A-Friendly-Introduction-to-Arch-Linux/blob/master/Rufus_Checksums.png "Checksums")
+
+When you are satisfied with the selected options and the integrity of the ISO image, press "START" to create the bootable drive. You may receive a warning that your SysLinux files are not up to date. Rufus will handle this issue automatically; just click "Yes" when prompted.
 >__WARNING:__ The USB drive will be reformatted during this process, so its contents should be backed up.
-## __Installation__
-### __Running the Installation Media__
-To begin installing Arch Linux, boot the computer into the installation media described above. To do this, you will need to access the computers Basic Input/Output System (BIOS). To access the BIOS, a certain key must be pressed in the time between the computer turning on and the current operating system taking control. The correct key to press varies between computers, but it is typically either `DEL` or one of the function (`F#`) keys. When inside the BIOS, the USB drive containing the installation media should be selected as the boot device. Upon booting into the installation media, you will be presented with a menu
+# __Installation__
+### __Boot Into the Live Environment__
+The bootable flashdrive created during the pre-installation contains the Arch Linux live environment. To boot into the live environment, you will first need to access the computer's Basic Input/Output System (BIOS). The BIOS is accessed by pressing a certain key while the computer is booting up. The key you will need to press depends on the motherboard in the computer, some typical examples are `DEL`, `F2`, or `F11`. Consult your computer's manual for details. 
+
+When you have reached the BIOS, navigate to the boot menu and select UEFI USB as the first boot option. Save the changes and exit the BIOS. The computer should proceed to boot directly into the live environment; if this is not the case, you may need to disable the _Secure Boot_ and _Fast Boot_ options.
+>__NOTE:__ If your computer still will not boot onto the flashdrive, try changing the BIOS mode from _UEFI_ to _Legacy BIOS_.
+
+If the above steps were successful, you should be presented with the following menu:
+
+![](https://github.com/smpfeiffer/A-Friendly-Introduction-to-Arch-Linux/blob/master/Arch_Menu.JPG "Arch Menu")
+
+Select _Boot Arch Linux (x86_64)_ to install the basic Arch Linux packages listed [here](https://git.archlinux.org/archiso.git/tree/configs/releng/packages.x86_64) and enter the live environment.
+
+### __Network Configuration__
+When inside the live environment, you will automatically be logged onto a virtual terminal from which you can access a [Zsh shell](https://wiki.archlinux.org/index.php/Zsh). Start by using this terminal to connect to the internet.
+>__Important:__ At this stage, connecting to a wireless network can be difficult. Instead, I recommend using a wired connection.
+
+When you have connected an ethernet cable, run the `ip address show`. The item in the list which has the prefix `en` is the ethernet port. Next, use the `ip link` to connect to the network. Finally, test the connection by _pinging_ a server such as www.google.com.
+
+Example:
+```
+$ ip address show
+
+2: enp1s0: <BROADCAST,MULTICAST,UP,LOWER_UP> ...
+     ...
+
+$ ip link set enp1s0 up
+$ ping www.google.com
+```
