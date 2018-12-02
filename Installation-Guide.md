@@ -1,5 +1,6 @@
 ## __System Requirements__
 Arch Linux runs well on even very-low-end computers. In fact, only 512MB of RAM and 800MB of disk space are required for a successful operating system installation.
+
 ## __Step 1: Create Installation Media__
 Installation media contains everything necessary for the installation and initial configuration of Arch Linux. Start by downloading the Arch Linux ISO from [this webpage](https://www.archlinux.org/download/). This image can be stored on either USB drive, an optical disk, or even configured to run over a network. The simplest way forward is to use the ISO image to create a bootable USB flashdrive. The quickest way to create a bootable flashdrive is to use a software tool such as [Rufus](https://rufus.ie/en_IE.html).
 
@@ -32,47 +33,65 @@ It is necessary to establish a network connection early in the installation proc
 
 >__Note:__ At this stage, it may be difficult to connect to a wireless network. Instead, I recommend using a wired (ethernet) connection.
 
-Once you have attached an ethernet cable, run the `ip address show` command (shown below). One of the items in the list will have the prefix _en_, indicating that it is an ethernet port. Use `ip link` to enable this port, then test your connection by _pinging_ a server such as 8.8.8.8.
+Once you have attached an ethernet cable, run the `ip address show` command (shown below). One of the items in the list will have the prefix _en_, indicating that it is an ethernet port.
 
 ### __Example:__
 ```
-$ ip address show
+# ip address show
 
 1: enp1s0: <BROADCAST,MULTICAST,UP,LOWER_UP> ...
      ...
-
-$ ip link set enp1s0 up
-$ ping 8.8.8.8
 ```
 
-If you attempt to ping an actual website such as _www.google.com_, you will get an error regarding hostnames. This error occurs because the program responsible for translating website names into IP addresses (dynamic host configuration protocol: DHCP) is not set up. To start the DHCP service, you will need to enable the standard system daemon DHCP.
+At this point, if you enable the port and attempt to ping an actual website, you will get an error regarding hostnames. This error occurs because the program responsible for translating website names into IP addresses (dynamic host configuration protocol: DHCP) is not set up. To start the DHCP service, you will need to enable the standard system daemon DHCP.
 
 
 > __Aside:__ A daemon is a program that is meant to run all the time. Linux comes with a program called systemd (the d for daemon). Systemd is responsible for starting, stopping, and restarting daemons. Some example of system daemons are: IP address managers, email clients, sound managers, etc...
 
 
-The DHCP daemon is called `systemd-networkd`. To enable networkd, you will need to edit its configuration file and start it. Use a text editor such as _nano_ to create the file `/etc/systemd/network/20-wired.network`. Then, use systemd to enable and start the daemon.
+The DHCP client daemon is called `dhcpcd`. To enable dhcpcd, run the command `dhcpcd` with the name of the ethernet address as and argument. Then, test your connection by pinging a website such as _www.google.com_.
 
 
 ### __Example:__
-
 ```
-$ nano /etc/systemd/network/20-wired.network
-```
-Write the following contents into the file, replacing _ethernet-adapter_ with the name of the ethernet port that was printed from the `ip address show` command (in the previous example, it would be _enp1s0_).
-```
-[Match]
-Name=ethernet-adapter
-
-[Network]
-DHCP=ipv4
-```
-Exit the text editor and run the following commands.
-```
-$ systemctl enable systemd-networkd
-$ systemctl restart systemd-networkd
-$ ip link set <ethernet-adapter> down
-$ ip link set <ethernet-adapter> up
-$ ping www.google.com
+# dhcpcd enp1s0
+# ping www.google.com
 ```
 If the steps above worked, you will see packets being sent out over the network.
+
+## __Step 4: Update the System Clock__
+Run the following command to ensure the system clock is accurate:
+```
+# timedatectl set-ntp true
+```
+
+## __Step 5: Partition the Hard Drive__
+Use the command `fdisk -l` to list the available storage devices. Identify the drive which you intend to install Arch Linux on, then run the `fdisk` utility on that drive.
+
+### __Example:__
+```
+# fdisk -l
+...
+Disk /dev/sdb: 698.1 GiB ...
+...
+# fdisk /dev/sdb
+```
+
+When inside the fdisk utility, you will need to create two partitions: root (/) and home (/home). 
+
+### __Create a Boot Partition__
+In fdisk, use the `g` command to create a new empty GPT partition table. Then, use `n` to create a new partition. You will be prompted to provide a partition number; use the default number (1). Next, you will need to specify first sector of the partition; again, the default value (2048) will be fine. The last step before the new partition is added to the table is specifying its last sector. This can be done by typing `+` followed by the size of the desired partition. The `+` command tells fdisk to calculate the last sector automatically. The boot partition should be 512MiB, so type `+512M` and press enter. Next, change the partition type to _EFI system_ by using the `t` command, followed by the number one.
+> __Note:__ Pressing the `Enter` key without typing anything chooses the default value in fdisk.
+
+### __Create a Root Partition__
+Again, use `n` to create new partition. The default partition number and first sector provided should will work. However, the last sector of the root partition should be chosen so that it fills the remaining space on the drive. Fdisk will provide the valid range of final sectors in parenthesis. Choose the end of the range as the final sector of the home directory. Change the partition type to _Linux root (x86_64)_ by using the `t` command followed by the number 24.
+
+### __Write the Partition Table to the Disk__
+Use the fdisk command `w` to write the partition table to the disk. After the process has finished, you may inspect the partitions by running `fdisk -l` again.
+
+### __Format the Partitions__
+After writing the partition table, you will be brought back to the terminal. Run the command `mkfs.vfat /dev/(drive-name)1` to format the boot partition with VFAT. Use `mkfs.ext4 /dev/(drive-name)2` to format the root partition with ext4.
+
+### __Mount the Partitions__
+Mount the file system on the root partition to the /mnt directory by using the command `mount /dev/(drive-name)2 /mnt`. Then, make a boot sub-directory in /mnt by using `mkdir /mnt/boot`. Mount the boot partition to the boot sub-directory by using `mount /dev/(drive-name)1 /mnt/boot.
+
