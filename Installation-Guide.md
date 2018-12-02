@@ -1,7 +1,7 @@
 # __Pre-Installation__
-### __System Requirements__
+## __System Requirements__
 As discussed in the [introduction](https://github.com/smpfeiffer/A-Friendly-Introduction-to-Arch-Linux/wiki), Arch Linux can run on low-power computers. A basic installation of Arch Linux will run on most computers made after 2006, provided that they have at least 512MB of RAM.
-### __Create Installation Media__
+## __Create Installation Media__
 Installation media contains everything necessary for the installation and initial configuration of Arch Linux. Start by downloading the Arch Linux ISO from [this webpage](https://www.archlinux.org/download/). This image can be stored on either USB drive, an optical disk, or even configured to run over a network. The simplest way forward is to use the ISO image to create a bootable USB flashdrive. The quickest way to create a bootable flashdrive is to use a software tool such as [Rufus](https://rufus.ie/en_IE.html).
 
 Download and launch the tool, then select the flashdrive from the dropdown menu. Under "Boot Option," select the ISO image from the file explorer (it will likely be in the Downloads folder).
@@ -15,7 +15,7 @@ To verify that the ISO image has not been corrupted or tampered with, its checks
 When you are satisfied with the selected options and the integrity of the ISO image, press "START" to create the bootable drive. You may receive a warning that your SysLinux files are not up to date. Rufus will handle this issue automatically; just click "Yes" when prompted.
 >__WARNING:__ The USB drive will be reformatted during this process, so its contents should be backed up.
 # __Installation__
-### __Boot Into the Live Environment__
+## __Boot Into the Live Environment__
 The bootable flashdrive created during the pre-installation contains the Arch Linux live environment. To boot into the live environment, you will first need to access the computer's Basic Input/Output System (BIOS). The BIOS is accessed by pressing a certain key while the computer is booting up. The key you will need to press depends on the motherboard in the computer, some typical examples are `DEL`, `F2`, or `F11`. Consult your computer's manual for details. 
 
 When you have reached the BIOS, navigate to the boot menu and select UEFI USB as the first boot option. Save the changes and exit the BIOS. The computer should proceed to boot directly into the live environment; if this is not the case, you may need to disable the _Secure Boot_ and _Fast Boot_ options.
@@ -27,7 +27,7 @@ If the above steps were successful, you should be presented with the following m
 
 Select _Boot Arch Linux (x86_64)_ to install the basic Arch Linux packages listed [here](https://git.archlinux.org/archiso.git/tree/configs/releng/packages.x86_64) and enter the live environment. When you are in the live environment, you will be logged into a terminal. This terminal enables the user to specify how the operating system will be installed.
 
-### __Network Configuration__
+## __Network Configuration__
 
 Begin by setting up a network connection, so that the system clock can be set. This step will allow programs to be updated and their times synchronized.
 
