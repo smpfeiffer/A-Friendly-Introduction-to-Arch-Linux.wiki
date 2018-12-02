@@ -9,7 +9,7 @@ In 1991, Linus Torvalds released the Linux kernel, an operating system kernel wh
 
 Despite its advantages, very few people use Linux. In fact, only around two percent of desktop and laptop computers run any distribution of Linux (“Operating System Market Share”). The vast majority of PC’s use some version of Microsoft Windows operating system. However, people would be more inclined to use Linux rather than Windows if the process of installing and using Linux was easier. The difficulty is not intrinsic to the operating systems themselves, but rather stems from a lack of user-friendly, accessible documentation. For my project, I will address this issue by writing an interactive online introduction to Linux.
 
-While many guides for using Linux already exist, I believe that tend to be overwhelming for users who lack a background in computer science. For example, such documents often refer to software such as package managers and repositories without discussing what they do or how they can be useful. While it is definitely possible to learn about Linux by searching the internet, the added difficulty and time commitment involved with doing so will likely prevent many people from attempting a Linux installation.
+While many guides for using Linux already exist, I believe that are overwhelming for users who lack a background in operating systems. For example, such documents often refer to software such as package managers and repositories without discussing what they do or how they can be useful. While it is definitely possible to learn about Linux by searching the internet, the added difficulty and time commitment involved with doing so will likely prevent many people from attempting a Linux installation.
 ___
 
 ## References:
