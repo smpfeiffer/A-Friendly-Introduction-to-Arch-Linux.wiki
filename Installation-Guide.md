@@ -28,7 +28,7 @@ Select _Boot Arch Linux (x86_64)_ to install the basic Arch Linux packages which
 
 ## __Step 3: Configure a Network Connection__
 
-It is necessary to establish a network connection early in this process, so that the system clock can be set and program timestamps will be synchronized.
+It is necessary to establish a network connection early in the installation process, so that the system clock can be set and program timestamps will be synchronized.
 
 >__Note:__ At this stage, it may be difficult to connect to a wireless network. Instead, I recommend using a wired (ethernet) connection.
 
