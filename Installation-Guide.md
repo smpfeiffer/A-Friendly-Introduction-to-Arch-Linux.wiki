@@ -27,10 +27,12 @@ If the above steps were successful, you should be presented with the following m
 Select _Boot Arch Linux (x86_64)_ to install the basic Arch Linux packages listed [here](https://git.archlinux.org/archiso.git/tree/configs/releng/packages.x86_64) and enter the live environment.
 
 ### __Network Configuration__
-When inside the live environment, you will automatically be logged onto a virtual terminal from which you can access a [Zsh shell](https://wiki.archlinux.org/index.php/Zsh). Start by using this terminal to connect to the internet.
->__Important:__ At this stage, connecting to a wireless network can be difficult. Instead, I recommend using a wired connection.
 
-When you have connected an ethernet cable, run the `ip address show`. The item in the list which has the prefix `en` is the ethernet port. Next, use the `ip link` to connect to the network. Finally, test the connection by _pinging_ a server such as www.google.com.
+After booting, you will be logged into the terminal. The first thing to set up is the network connection, so programs can be updated and time synchronized.
+
+>__Note:__ At this stage, connecting to a wireless network can be difficult. Instead, I recommend using a wired connection.
+
+When you have connected an ethernet cable, run the `ip address show`. The item in the list which has the prefix `en` is the ethernet port. Next, use the `ip link` to connect to the network. Finally, test the connection by _pinging_ a server such as 8.8.8.8.
 
 Example:
 ```
@@ -40,5 +42,39 @@ $ ip address show
      ...
 
 $ ip link set enp1s0 up
-$ ping www.google.com
+$ ping 8.8.8.8
 ```
+
+When pinging an actual website such as `google.com`, you will get an error about hostnames. This is because the program that translates website names into IP addresses (dynamic host configuration protocol: DHCP), is not set up. To start the DHCP service simply enable the standard system daemon DHCP.
+
+> __Note:__ A daemon is just a program that is supposed to run forever. Linux comes with a program called systemd (d for daemon) that manages starting/stop/restarting the daemons on a system. Example of system daemons are: IP address managers, email clients, sound managers, minecraft servers, etc.
+
+Systemd's DHCP daemon is called `systemd-networkd`, to enable it. Simply edit it's configuration file and start it:
+
+Edit `/etc/systemd/network/20-wired.network` with:
+
+```
+[Match]
+Name=<ethernet-adapter>
+
+[Network]
+DHCP=ipv4
+```
+
+> __note:__ <ethernet-adapter> is the shorthand that was printed in the `ip address show` command. For example: `enp1s0`
+
+The command `nano /etc/systemd/network/20-wired.network` will open a basic text editor that will allow you to make the edits.
+
+Then use systemd to enable and start the daemon with the following commands:
+
+`systemctl enable systemd-networkd`
+
+`systemctl restart systemd-networkd`
+
+To test, restart the ethernet adapter and ping google with:
+
+`ip link set <ethernet-adapter> down; ip link set <ethernet-adapter> up`
+
+`ping google.com`
+
+If everything worked correctly, you will see packets being sent.
