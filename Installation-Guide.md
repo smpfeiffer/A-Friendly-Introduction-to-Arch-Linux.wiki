@@ -92,6 +92,67 @@ Use the fdisk command `w` to write the partition table to the disk. After the pr
 ### __Format the Partitions__
 After writing the partition table, you will be brought back to the terminal. Run the command `mkfs.vfat /dev/(drive-name)1` to format the boot partition with VFAT. Use `mkfs.ext4 /dev/(drive-name)2` to format the root partition with ext4.
 
-### __Mount the Partitions__
-Mount the file system on the root partition to the /mnt directory by using the command `mount /dev/(drive-name)2 /mnt`. Then, make a boot sub-directory in /mnt by using `mkdir /mnt/boot`. Mount the boot partition to the boot sub-directory by using `mount /dev/(drive-name)1 /mnt/boot.
+### __Mount the File Systems__
+Mount the file system on the root partition to the `/mnt` directory by using the command `mount /dev/(drive-name)2 /mnt`. Then, make a boot sub-directory in `/mnt` by using `mkdir /mnt/boot`. Mount the boot partition to the boot sub-directory by using `mount /dev/(drive-name)1 `/mnt/boot`.
 
+## __Step 6: Install the Base Packages__
+To install the base Arch Linux packages, use the pacstrap script by running the following command:
+```
+# pacstrap /mnt base
+```
+
+## __Step 7: Generate a File System Table__
+Generate an file for the file system table by running the following command:
+```
+# genfstab -L /mnt >> /mnt/etc/fstab
+```
+
+## __Step 8: Change the Root Partition to the New System__
+Run the following command to change the root to root partition created in Step 5.
+```
+# arch-chroot /mnt
+```
+>__Note:__ This action essentially redirects Linux kernel from the USB flashdrive to the new file system.
+
+## __Step 9: Set the Timezone__
+To set the time zone, run the following command:
+```
+# ln -sf /usr/share/zoneinfo/Region/City /etc/localtime
+```
+Then, run hwclock(8) (shown below) to generate `/etc/adjtime`:
+```
+# hwclock --systohc
+```
+
+## __Step 10: Set the Language__
+To set the language to English (United States), use a text editor such as _nano_ to open `/etc/locale.gen` and remove the `#` in front of the line containing `en_US.UTF-8 UTF-8`. Then generate the locale configuration files by running the `locale-gen` command. Configure the selected language by setting the LANG variable in `/etc/locale.conf`.
+### __Example:__
+```
+# nano /etc/locale.conf
+```
+```
+LANG=en_US.UTF-8
+```
+## __Step 11: Configure the Computers Host Name__
+The _host name_ is the name of the computer that will show up on the network it is attached to. To set the host name, create a file called `/etc/hostname` which contains the desired host name. Then, open `/etc/hosts` and enter the following contents (substituting myhostname with the name you have chosen).
+```
+127.0.0.1	localhost
+::1		localhost
+127.0.1.1	myhostname.localdomain	myhostname
+```
+## __Step 12: Set the System Password__
+Run the `passwd` command, then type and re-type the password as prompted by the terminal.
+
+## __Step 13: Install and Configure a Bootloader__
+Use pacman to install GRUB (type `pacman -S grub), then set it up as the bootloader by typing the following command:
+```
+# grub-install --target=x86_64-efi --efi-directory=esp --bootloader-id=GRUB
+```
+Then, enable GRUB's automatic microcode updating feature by typing:
+```
+# grub-mkconfig -o /boot/grub/grub.cfg
+```
+
+## __Step 14: Exit the Chroot Environment and Reboot__
+Type `exit` to exit the chroot environment, then type `reboot` to restart the computer.
+> __Note:__ To enter the new Arch Linux installation, you will need to remove the USB flashdrive and ensure that the boot priority in the BIOS is set to the correct hard drive.
