@@ -1,20 +1,22 @@
 ## __What is a Terminal?__
-In short, the terminal provides a relatively simple way for the user to control the operating system. This is achieved by passing commands through several layers of abstraction, starting at the operating systems [shell](https://en.wikipedia.org/wiki/Shell_(computing)) and ending with low-level [instructions](https://en.wikipedia.org/wiki/Instruction_set_architecture).
+The terminal is an application that provides a relatively simple way for the user to assign tasks to the computer. Tasks are assigned by issuing commands to the [shell](https://en.wikipedia.org/wiki/Shell_(computing)), a layer of abstraction that translates commands from human language to operating system language.
 
 ### __Terminal Commands__
-The basic form of a terminal command is `terminal_function arguments`. For example, to launch a program from the Linux terminal, just type the name of the program. For example, to open _Mozilla Firefox_ , run:
+To launch a program from the Linux terminal, type the name of the program. For example, to open _Mozilla Firefox_, run:
 ```console
 $ firefox
 ```
-Or, if you wanted to open Firefox and go to a specific webpage, you can run the same command as before with the website as an argument:
+If you want to open Firefox and go to a specific webpage, you can run the same command with the website as an argument:
 ```console
 $ firefox github.com
 ```
-![Launching_Firefox](https://github.com/smpfeiffer/A-Friendly-Introduction-to-Arch-Linux/blob/master/launching_firefox.png)
+![Launching_Firefox](https://github.com/smpfeiffer/A-Friendly-Introduction-to-Arch-Linux/blob/master/Launching_Firefox.png)
 
 ### __Installing Software__
-You can also install programs and other software directly from the terminal. The command that you will use to install a program depends on what program you are install. For example, if you wanted to install Firefox, you could do so by using the _pacman_ package manager. However, pacman will need administrator privileges to install the program. To allow this, you will need to begin the command with _sudo_. This will launch sudo, a program which will ask for your password before launching pacman will full-administrator privileges.
+Installing programs and other software is another task which can easily be assigned through the terminal. On Arch Linux, many different programs can be installed and kept up to date using the package manager called _pacman_. For example, if you want to install Firefox, you can do so by first giving _pacman_  administrator privileges through using the _sudo_ program. Sudo will ask for your password before launching pacman.
 ```console
 $ sudo pacman -S firefox
 ```
 > __Note:__ _-S_ is a "flag" which indicated to pacman that you want the program to be synchronized with the official repository. This will keep the program up to date.
+
+A comprehensive list of terminal commands can be found [here](https://ss64.com/bash/).
